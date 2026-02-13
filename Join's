@@ -1,3 +1,6 @@
+INNER JOIN
+Joins common area of 2 tables
+
 SELECT
     C.PLANT_ID AS Tag_Number,
     C.UNIT_ID  AS Internal_Loop_Order,
@@ -36,7 +39,8 @@ INNER JOIN SI.FREQUENCY SECOND
 	ON FIRST.ERROR_ID = SECOND.FREQUENCY_ID
 WHERE SECOND.FREQUENCY_NAME <>'50 Hz';
 	
-
+LEFT JOIN
+Joins all components from table a with corresponding components from table b (if components from table a have no correspoding component in table b it still creates variable)
 
 SELECT 
 	FIRST.ERROR_DESC AS INFORMATION_ONE,
@@ -48,6 +52,7 @@ LEFT JOIN SI.FREQUENCY SECOND
 	ON FIRST.ERROR_ID = SECOND.FREQUENCY_ID;
 
 
+Joins all components from table b with corresponding components from table a (if components from table b have no correspoding component in table a it still creates variable)
 
 SELECT 
 	FIRST.ERROR_DESC AS INFORMATION_ONE,
@@ -71,6 +76,10 @@ ON a.SITE_ID = c.SITE_ID;
 SELECT * FROM SI.ADD_SPEC1;
 SELECT * FROM SI.ADD_SPEC2;
 SELECT * FROM SI.APPARATUS;
+
+
+FULL OUTER JOIN
+All data from both tables
 
 
 SELECT 
@@ -101,7 +110,25 @@ FULL OUTER JOIN SI.APPARATUS b
 
 SELECT * FROM SI.ERROR;
 SELECT * FROM SI.FREQUENCY;
-	
+
+
+CROSS JOIN
+Makes each compotent from table a correspond  to each component from table b
+
+a		b					Result
+1		4					14
+2		5					15	
+3		6					16
+							24
+							25
+							26
+							34
+							35
+							36
+
+
+
+
 SELECT 
 	a.FREQUENCY_ID AS COLUMN1,
 	a.FREQUENCY_NAME AS COLUMN2,
@@ -170,6 +197,20 @@ FROM SI.COMPONENT C
 CROSS JOIN SI.LOOP L;
 
 SELECT CMPNT_NAME FROM SI.COMPONENT
+
+
+JOIN
+For this case - Makes 2 collums of the same components names (CMPNT_NAME). When the same Loop_ID matches a few components, then matches all components with the same Loop_IDs in all combinations.
+Due to 'AND C1.CMPNT_ID <> C2.CMPNT_ID' repeating components are not considered.
+
+Visualisation:								
+CMPNT_NAME			Loop_ID					Component1		Component2		Loop_ID
+	Saw					1		---\			Saw				Map				1
+Screwdriver				1		---/		Screwdriver			Map				1
+	Map					1						Map				Saw				1
+  Bicycle				2					Screwdriver			Saw				1
+												Map			Screwdriver			1
+												Saw			Screwdriver			1
 
 SELECT
     C1.CMPNT_NAME AS Component1,
